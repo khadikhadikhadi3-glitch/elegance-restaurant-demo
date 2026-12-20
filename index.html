@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#481d2a">
+  <meta name="description" content="ÉLÉGANCE — Portfolio Concept Demo for Modern Mediterranean Dining. Explore the menu, reservations, location, and contact.">
+
+  <title>ÉLÉGANCE | Modern Mediterranean Dining (Concept Demo)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=21">
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <span class="preloader-logo">ÉLÉGANCE</span>
+    <span class="preloader-line"></span>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" data-page-link="home">ÉLÉGANCE<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-page-link="home" class="active">Home</a>
+      <a href="#menu" data-page-link="menu">Menu</a>
+      <a href="#location" data-page-link="location">Location</a>
+      <a href="#contact" data-page-link="contact">Contact</a>
+      <a href="#reservations" data-page-link="reservations" class="nav-cta">Reserve a Table</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view active">
+      <div class="hero">
+        <video class="hero-video" src="videos/hero-flour.mp4" poster="images/hero-fallback.jpg" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <span class="eyebrow hero-eyebrow hero-stagger">MODERN MEDITERRANEAN FINE DINING</span>
+          <h1 class="hero-stagger">
+            A Taste of the<br>
+            Mediterranean,<br>
+            <em>Refined.</em>
+          </h1>
+          <p class="hero-stagger">
+            A celebration of flavour, artistry and the beauty of Mediterranean dining.
+            Experience seasonal craft across starters, seafood, mains, desserts and signature drinks.
+          </p>
+          <div class="hero-actions hero-stagger">
+            <a href="#menu" data-page-link="menu" class="btn btn-light">Explore Full Menu</a>
+            <a href="#reservations" data-page-link="reservations" class="text-link">Reserve a Table <span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <span>ÉLÉGANCE CONCEPT</span>
+          <span class="scroll-line"></span>
+          <span>01 — 05</span>
+        </div>
+      </div>
+
+      <div class="intro section-padding">
+        <span class="eyebrow reveal">THE ART OF DINING</span>
+        <h2 class="intro-title reveal">
+          Not simply a meal.<br>
+          <em>An experience to remember.</em>
+        </h2>
+        <p class="intro-text reveal">
+          Inspired by the Mediterranean spirit, ÉLÉGANCE brings together thoughtful ingredients,
+          refined techniques and a contemporary vision of hospitality.
+        </p>
+
+        <div class="home-quick-grid">
+          <div class="quick-card reveal">
+            <span>01</span>
+            <h3>Curated Menu</h3>
+            <p>50+ crafted plates across Starters, Salads, Soups, Mains, Seafood, Pasta, Desserts &amp; Drinks.</p>
+            <a href="#menu" data-page-link="menu" class="underlined-link">View Menu <span>↗</span></a>
+          </div>
+          <div class="quick-card reveal">
+            <span>02</span>
+            <h3>Table Reservations</h3>
+            <p>Preview an interactive booking flow for intimate dinners or private celebrations.</p>
+            <a href="#reservations" data-page-link="reservations" class="underlined-link">Book Now <span>↗</span></a>
+          </div>
+          <div class="quick-card reveal">
+            <span>03</span>
+            <h3>Find Us</h3>
+            <p>420 Harborview Blvd, Suite 100, Miami, FL — open Tuesday through Sunday (fictional demo).</p>
+            <a href="#location" data-page-link="location" class="underlined-link">Get Directions <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MENU -->
+    <section id="page-menu" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">THE CHEF'S SELECTION</span>
+        <h1>Our <em>Menu.</em></h1>
+        <p>Seasonal Mediterranean cuisine crafted with precision, balance, and bold flavour.</p>
+      </div>
+
+      <div class="menu-section section-padding">
+        <div class="menu-filters" id="menuFilters">
+          <button class="filter-btn active" data-filter="all">All Dishes</button>
+          <button class="filter-btn" data-filter="starters">Starters</button>
+          <button class="filter-btn" data-filter="salads">Salads</button>
+          <button class="filter-btn" data-filter="soups">Soups</button>
+          <button class="filter-btn" data-filter="mains">Main Courses</button>
+          <button class="filter-btn" data-filter="seafood">Seafood</button>
+          <button class="filter-btn" data-filter="pasta">Pasta &amp; Risotto</button>
+          <button class="filter-btn" data-filter="desserts">Desserts</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: RESERVATIONS -->
+    <section id="page-reservations" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">AN INVITATION</span>
+        <h1>Your Table <em>Awaits.</em></h1>
+        <p>Preview the reservation experience at ÉLÉGANCE. For parties larger than 8, call our sample desk.</p>
+      </div>
+
+      <div class="split-section section-padding">
+        <div class="split-image reveal">
+          <img src="images/reservation-dining.jpg" alt="ÉLÉGANCE restaurant dining room">
+          <span class="image-caption">OPEN TUE — SUN · 12:00 PM TO 11:30 PM</span>
+        </div>
+
+        <div class="form-wrapper reveal">
+          <span class="eyebrow">BOOK ONLINE</span>
+          <h2>Reserve a <em>Table.</em></h2>
+
+          <form id="reservationForm" class="styled-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resName">Full Name</label>
+                <input type="text" id="resName" required placeholder="e.g. Elena Vance">
+              </div>
+              <div class="form-group">
+                <label for="resPhone">Phone Number</label>
+                <input type="tel" id="resPhone" required placeholder="+1 (305) 555-0148">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resDate">Date</label>
+                <input type="date" id="resDate" required>
+              </div>
+              <div class="form-group">
+                <label for="resTime">Time</label>
+                <select id="resTime" required>
+                  <option value="">Select time</option>
+                  <option value="12:30">12:30 PM (Lunch)</option>
+                  <option value="14:00">02:00 PM (Lunch)</option>
+                  <option value="19:00">07:00 PM (Dinner)</option>
+                  <option value="20:30">08:30 PM (Dinner)</option>
+                  <option value="22:00">10:00 PM (Late Dinner)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resGuests">Number of Guests</label>
+              <select id="resGuests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="8">8 Guests (Private Table)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="resNotes">Special Requests (Optional)</label>
+              <textarea id="resNotes" rows="3" placeholder="Allergies, window seat, anniversary setup..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-dark full-btn">Confirm Reservation (Demo)</button>
+            <div class="form-feedback" id="resFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LOCATION -->
+    <section id="page-location" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">FIND US</span>
+        <h1>Our <em>Location.</em></h1>
+        <p>420 Harborview Blvd, Suite 100, Miami, FL 33132 — fictional portfolio location along the waterfront.</p>
+      </div>
+
+      <div class="location-section section-padding">
+        <div class="location-grid">
+          <div class="location-info reveal">
+            <span class="eyebrow">ADDRESS &amp; DIRECTIONS</span>
+            <h2>Visit <em>ÉLÉGANCE.</em></h2>
+            <div class="info-list">
+              <div class="info-item">
+                <strong>Address</strong>
+                <p>420 Harborview Blvd, Suite 100<br>Miami, FL 33132, USA (Sample Location)</p>
+              </div>
+              <div class="info-item">
+                <strong>Coordinates</strong>
+                <p>25.7743° N, 80.1937° W</p>
+              </div>
+              <div class="info-item">
+                <strong>Opening Hours</strong>
+                <p>Tuesday – Thursday: 12:00 PM – 10:30 PM<br>Friday – Sunday: 12:00 PM – 11:30 PM · Monday: Closed</p>
+              </div>
+              <div class="info-item">
+                <strong>Parking &amp; Access</strong>
+                <p>Complimentary valet parking available at the main entrance every evening from 6:30 PM.</p>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=25.7743,-80.1937" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open in Google Maps ↗</a>
+          </div>
+
+          <div class="map-frame reveal">
+            <iframe
+              title="ÉLÉGANCE Sample Location Map (Miami)"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-80.2200%2C25.7580%2C-80.1680%2C25.7900&layer=mapnik&marker=25.7743%2C-80.1937"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT -->
+    <section id="page-contact" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h1>Contact <em>Us.</em></h1>
+        <p>Fictional contact details for portfolio demonstration purposes only.</p>
+      </div>
+
+      <div class="split-section section-padding">
+        <div class="contact-details reveal">
+          <span class="eyebrow">DIRECT CHANNELS</span>
+          <h2>Let’s <em>Connect.</em></h2>
+          <p class="contact-intro">
+            This restaurant is a fictional showcase. All phone numbers, emails, and addresses below are placeholders.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Phone</strong>
+              <p>+1 (305) 555-0194 (Sample)</p>
+            </div>
+            <div class="info-item">
+              <strong>Email</strong>
+              <p>hello@elegance-demo.example</p>
+            </div>
+            <div class="info-item">
+              <strong>Reservations Desk</strong>
+              <p>reservations@elegance-demo.example</p>
+            </div>
+            <div class="info-item">
+              <strong>Social Media</strong>
+              <p>@elegance.concept (Instagram · Pinterest)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-wrapper reveal">
+          <span class="eyebrow">SEND A MESSAGE</span>
+          <h2>Write to <em>Us.</em></h2>
+
+          <form id="contactForm" class="styled-form">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" required placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" required placeholder="Private event, inquiry, feedback...">
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="How can we assist you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark full-btn">Send Message (Demo)</button>
+            <div class="form-feedback" id="contactFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#home" data-page-link="home" class="footer-logo">ÉLÉGANCE<span>.</span></a>
+      <p>A Mediterranean Table, Reimagined.</p>
+      <div class="footer-nav">
+        <a href="#home" data-page-link="home">Home</a>
+        <a href="#menu" data-page-link="menu">Menu</a>
+        <a href="#reservations" data-page-link="reservations">Reservations</a>
+        <a href="#location" data-page-link="location">Location</a>
+        <a href="#contact" data-page-link="contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> ÉLÉGANCE · PORTFOLIO CONCEPT DEMO.</span>
+      <span>FICTIONAL RESTAURANT · US PLACEHOLDER DATA</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=21"></script>
+</body>
+</html>
