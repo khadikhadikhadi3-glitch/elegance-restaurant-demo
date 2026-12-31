@@ -4,7 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#481d2a">
-  <meta name="description" content="ÉLÉGANCE — Portfolio Concept Demo for Modern Mediterranean Dining. Explore the menu, reservations, location, and contact.">
+  <meta name="description" content="ÉLÉGANCE — Portfolio Concept Demo for Modern Mediterranean Dining. Explore the curated menu, table reservations, location, and contact.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ÉLÉGANCE | Modern Mediterranean Dining">
+  <meta property="og:description" content="A celebration of flavour, artistry and the beauty of Mediterranean dining. Portfolio concept demo.">
+  <meta property="og:url" content="https://khadikhadikhadi3-glitch.github.io/elegance-restaurant-demo/">
+  <meta property="og:image" content="https://khadikhadikhadi3-glitch.github.io/elegance-restaurant-demo/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ÉLÉGANCE | Modern Mediterranean Dining">
+  <meta name="twitter:description" content="A celebration of flavour, artistry and the beauty of Mediterranean dining. Portfolio concept demo.">
+  <meta name="twitter:image" content="https://khadikhadikhadi3-glitch.github.io/elegance-restaurant-demo/images/og-preview.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="images/hero-fallback.jpg">
 
   <title>ÉLÉGANCE | Modern Mediterranean Dining (Concept Demo)</title>
 
@@ -12,26 +26,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
   <!-- PRELOADER -->
-  <div class="preloader" id="preloader">
+  <div class="preloader" id="preloader" aria-hidden="true">
     <span class="preloader-logo">ÉLÉGANCE</span>
     <span class="preloader-line"></span>
   </div>
+
+  <!-- MOBILE BACKDROP -->
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <!-- NAVIGATION -->
   <header class="navbar" id="navbar">
     <a href="#home" class="logo" data-page-link="home">ÉLÉGANCE<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
       <span></span>
       <span></span>
     </button>
 
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
       <a href="#home" data-page-link="home" class="active">Home</a>
       <a href="#menu" data-page-link="menu">Menu</a>
       <a href="#location" data-page-link="location">Location</a>
@@ -61,18 +78,18 @@
           </p>
           <div class="hero-actions hero-stagger">
             <a href="#menu" data-page-link="menu" class="btn btn-light">Explore Full Menu</a>
-            <a href="#reservations" data-page-link="reservations" class="text-link">Reserve a Table <span>↗</span></a>
+            <a href="#reservations" data-page-link="reservations" class="text-link">Reserve a Table <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
         <div class="hero-bottom">
           <span>ÉLÉGANCE CONCEPT</span>
-          <span class="scroll-line"></span>
+          <span class="scroll-line" aria-hidden="true"></span>
           <span>01 — 05</span>
         </div>
       </div>
 
-      <div class="intro section-padding">
+      <div class="intro section-padding" id="art-of-dining">
         <span class="eyebrow reveal">THE ART OF DINING</span>
         <h2 class="intro-title reveal">
           Not simply a meal.<br>
@@ -87,20 +104,20 @@
           <div class="quick-card reveal">
             <span>01</span>
             <h3>Curated Menu</h3>
-            <p>50+ crafted plates across Starters, Salads, Soups, Mains, Seafood, Pasta, Desserts &amp; Drinks.</p>
-            <a href="#menu" data-page-link="menu" class="underlined-link">View Menu <span>↗</span></a>
+            <p>51 crafted plates across Starters, Salads, Soups, Mains, Seafood, Pasta, Desserts &amp; Drinks.</p>
+            <a href="#menu" data-page-link="menu" class="underlined-link">View Menu <span aria-hidden="true">↗</span></a>
           </div>
           <div class="quick-card reveal">
             <span>02</span>
             <h3>Table Reservations</h3>
             <p>Preview an interactive booking flow for intimate dinners or private celebrations.</p>
-            <a href="#reservations" data-page-link="reservations" class="underlined-link">Book Now <span>↗</span></a>
+            <a href="#reservations" data-page-link="reservations" class="underlined-link">Book Now <span aria-hidden="true">↗</span></a>
           </div>
           <div class="quick-card reveal">
             <span>03</span>
             <h3>Find Us</h3>
             <p>420 Harborview Blvd, Suite 100, Miami, FL — open Tuesday through Sunday (fictional demo).</p>
-            <a href="#location" data-page-link="location" class="underlined-link">Get Directions <span>↗</span></a>
+            <a href="#location" data-page-link="location" class="underlined-link">Get Directions <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -114,20 +131,26 @@
         <p>Seasonal Mediterranean cuisine crafted with precision, balance, and bold flavour.</p>
       </div>
 
-      <div class="menu-section section-padding">
-        <div class="menu-filters" id="menuFilters">
-          <button class="filter-btn active" data-filter="all">All Dishes</button>
-          <button class="filter-btn" data-filter="starters">Starters</button>
-          <button class="filter-btn" data-filter="salads">Salads</button>
-          <button class="filter-btn" data-filter="soups">Soups</button>
-          <button class="filter-btn" data-filter="mains">Main Courses</button>
-          <button class="filter-btn" data-filter="seafood">Seafood</button>
-          <button class="filter-btn" data-filter="pasta">Pasta &amp; Risotto</button>
-          <button class="filter-btn" data-filter="desserts">Desserts</button>
-          <button class="filter-btn" data-filter="drinks">Drinks</button>
+      <div class="menu-section section-padding" id="menuSection">
+        <div class="menu-filters-wrap">
+          <div class="menu-filters" id="menuFilters" role="group" aria-label="Filter menu by category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Dishes</button>
+            <button type="button" class="filter-btn" data-filter="starters" aria-pressed="false">Starters</button>
+            <button type="button" class="filter-btn" data-filter="salads" aria-pressed="false">Salads</button>
+            <button type="button" class="filter-btn" data-filter="soups" aria-pressed="false">Soups</button>
+            <button type="button" class="filter-btn" data-filter="mains" aria-pressed="false">Main Courses</button>
+            <button type="button" class="filter-btn" data-filter="seafood" aria-pressed="false">Seafood</button>
+            <button type="button" class="filter-btn" data-filter="pasta" aria-pressed="false">Pasta &amp; Risotto</button>
+            <button type="button" class="filter-btn" data-filter="desserts" aria-pressed="false">Desserts</button>
+            <button type="button" class="filter-btn" data-filter="drinks" aria-pressed="false">Drinks</button>
+          </div>
+          <p class="menu-meta" id="menuMeta">
+            <span id="menuCount">Showing 51 of 51 dishes</span>
+            <span class="menu-meta-note">· Prices in USD (demo)</span>
+          </p>
         </div>
 
-        <div class="menu-grid" id="menuGrid"></div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -141,7 +164,10 @@
 
       <div class="split-section section-padding">
         <div class="split-image reveal">
-          <img src="images/reservation-dining.jpg" alt="ÉLÉGANCE restaurant dining room">
+          <picture>
+            <source srcset="images/reservation-dining.webp" type="image/webp">
+            <img src="images/reservation-dining.jpg" alt="ÉLÉGANCE restaurant dining room" loading="lazy" decoding="async">
+          </picture>
           <span class="image-caption">OPEN TUE — SUN · 12:00 PM TO 11:30 PM</span>
         </div>
 
@@ -149,15 +175,15 @@
           <span class="eyebrow">BOOK ONLINE</span>
           <h2>Reserve a <em>Table.</em></h2>
 
-          <form id="reservationForm" class="styled-form">
+          <form id="reservationForm" class="styled-form" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="resName">Full Name</label>
-                <input type="text" id="resName" required placeholder="e.g. Elena Vance">
+                <input type="text" id="resName" required autocomplete="name" placeholder="e.g. Elena Vance">
               </div>
               <div class="form-group">
                 <label for="resPhone">Phone Number</label>
-                <input type="tel" id="resPhone" required placeholder="+1 (305) 555-0148">
+                <input type="tel" id="resPhone" required autocomplete="tel" placeholder="+1 (305) 555-0148">
               </div>
             </div>
 
@@ -165,6 +191,7 @@
               <div class="form-group">
                 <label for="resDate">Date</label>
                 <input type="date" id="resDate" required>
+                <small class="field-hint">Open Tuesday – Sunday (closed Mondays).</small>
               </div>
               <div class="form-group">
                 <label for="resTime">Time</label>
@@ -188,6 +215,7 @@
                 <option value="4">4 Guests</option>
                 <option value="5">5 Guests</option>
                 <option value="6">6 Guests</option>
+                <option value="7">7 Guests</option>
                 <option value="8">8 Guests (Private Table)</option>
               </select>
             </div>
@@ -198,7 +226,7 @@
             </div>
 
             <button type="submit" class="btn btn-dark full-btn">Confirm Reservation (Demo)</button>
-            <div class="form-feedback" id="resFeedback"></div>
+            <div class="form-feedback" id="resFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -235,10 +263,10 @@
                 <p>Complimentary valet parking available at the main entrance every evening from 6:30 PM.</p>
               </div>
             </div>
-            <a href="https://maps.google.com/?q=25.7743,-80.1937" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open in Google Maps ↗</a>
+            <a href="https://maps.google.com/?q=25.7743,-80.1937" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open in Google Maps <span aria-hidden="true">↗</span></a>
           </div>
 
-          <div class="map-frame reveal">
+          <div class="map-frame map-frame-dark reveal">
             <iframe
               title="ÉLÉGANCE Sample Location Map (Miami)"
               src="https://www.openstreetmap.org/export/embed.html?bbox=-80.2200%2C25.7580%2C-80.1680%2C25.7900&layer=mapnik&marker=25.7743%2C-80.1937"
@@ -289,14 +317,14 @@
           <span class="eyebrow">SEND A MESSAGE</span>
           <h2>Write to <em>Us.</em></h2>
 
-          <form id="contactForm" class="styled-form">
+          <form id="contactForm" class="styled-form" novalidate>
             <div class="form-group">
               <label for="contactName">Your Name</label>
-              <input type="text" id="contactName" required placeholder="Full name">
+              <input type="text" id="contactName" required autocomplete="name" placeholder="Full name">
             </div>
             <div class="form-group">
               <label for="contactEmail">Email Address</label>
-              <input type="email" id="contactEmail" required placeholder="you@example.com">
+              <input type="email" id="contactEmail" required autocomplete="email" placeholder="you@example.com">
             </div>
             <div class="form-group">
               <label for="contactSubject">Subject</label>
@@ -307,7 +335,7 @@
               <textarea id="contactMessage" rows="4" required placeholder="How can we assist you?"></textarea>
             </div>
             <button type="submit" class="btn btn-dark full-btn">Send Message (Demo)</button>
-            <div class="form-feedback" id="contactFeedback"></div>
+            <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -335,6 +363,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>
