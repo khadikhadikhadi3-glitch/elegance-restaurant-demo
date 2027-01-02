@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -118,6 +118,116 @@
             <h3>Find Us</h3>
             <p>420 Harborview Blvd, Suite 100, Miami, FL — open Tuesday through Sunday (fictional demo).</p>
             <a href="#location" data-page-link="location" class="underlined-link">Get Directions <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUR STORY -->
+      <div class="story-section section-padding" id="our-story">
+        <div class="story-grid">
+          <div class="story-media reveal">
+            <div class="story-frame-accent" aria-hidden="true"></div>
+            <div class="story-image">
+              <picture>
+                <source srcset="images/reservation-dining.webp" type="image/webp">
+                <img src="images/reservation-dining.jpg" alt="Candlelit dining room at ÉLÉGANCE" loading="lazy" decoding="async">
+              </picture>
+              <span class="image-caption">WATERFRONT DINING · MIAMI CONCEPT</span>
+            </div>
+          </div>
+
+          <div class="story-content reveal">
+            <span class="eyebrow">OUR STORY</span>
+            <h2>Rooted in Coast.<br><em>Crafted with Quiet Precision.</em></h2>
+            <p>
+              Born from a devotion to the Mediterranean table, ÉLÉGANCE pairs sunlit coastal produce
+              with contemporary plating and warm, unhurried hospitality. Every course is composed
+              to linger — balanced in aroma, texture, and visual restraint.
+            </p>
+            <p>
+              From flame-grilled lobster tail skewers to hand-folded pastas and silky vanilla panna cotta,
+              the kitchen moves slowly with the seasons so each evening feels intimate and deliberate.
+            </p>
+
+            <div class="story-stats">
+              <div class="story-stat">
+                <strong>51</strong>
+                <span>Curated Plates</span>
+              </div>
+              <div class="story-stat">
+                <strong>08</strong>
+                <span>Menu Chapters</span>
+              </div>
+              <div class="story-stat">
+                <strong>Tue–Sun</strong>
+                <span>Evening Service</span>
+              </div>
+            </div>
+
+            <div class="story-signature">
+              <span class="sig-name">Chef Marco Bellini</span>
+              <span class="sig-role">Executive Chef · Fictional Concept Persona</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUEST REVIEWS -->
+      <div class="testimonials-section section-padding" id="guest-reviews">
+        <div class="testimonials-header reveal">
+          <span class="eyebrow">GUEST IMPRESSIONS</span>
+          <h2>Words from the <em>Table.</em></h2>
+          <p class="testimonials-note">Illustrative sample reviews for portfolio concept demonstration.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              “The lemon butter lobster skewers and candlelit pacing made our anniversary feel effortless.
+              Every plate arrived like a quiet piece of theatre.”
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Camille Laurent</strong>
+              <span>Anniversary Dinner · Sample Review</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              “Rarely do seafood, pasta, and desserts all shine with equal care. The seared salmon on spinach
+              and the classic tiramisu alone are worth returning for.”
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Daniel Mercer</strong>
+              <span>Weekend Tasting · Sample Review</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              “Warm lighting, attentive service without intrusion, and flavours that stay bright and clean.
+              Exactly what modern Mediterranean dining should feel like.”
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Sofia Al-Mansoor</strong>
+              <span>Private Gathering · Sample Review</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CLOSING CTA -->
+      <div class="home-cta-band section-padding">
+        <div class="home-cta-inner reveal">
+          <span class="eyebrow">AN EVENING TO REMEMBER</span>
+          <h2>Ready to experience <em>ÉLÉGANCE?</em></h2>
+          <p>Browse all 51 dishes in our interactive menu or preview an effortless online table reservation.</p>
+          <div class="home-cta-actions">
+            <a href="#reservations" data-page-link="reservations" class="btn btn-dark">Reserve a Table</a>
+            <a href="#menu" data-page-link="menu" class="btn btn-outline">Explore Full Menu</a>
           </div>
         </div>
       </div>
@@ -363,6 +473,50 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=22"></script>
+  <!-- DISH QUICK-VIEW MODAL -->
+  <div class="dish-modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle" hidden>
+    <div class="dish-modal-backdrop" id="dishModalBackdrop" aria-hidden="true"></div>
+    <div class="dish-modal-dialog" role="document">
+      <button type="button" class="dish-modal-close" id="dishModalClose" aria-label="Close dish details">×</button>
+
+      <div class="dish-modal-media">
+        <img id="dishModalPoster" src="images/hero-fallback.jpg" alt="" decoding="async">
+        <video id="dishModalVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="dish-badge" id="dishModalCategory"></span>
+        <span class="dish-modal-index" id="dishModalIndex"></span>
+      </div>
+
+      <div class="dish-modal-content">
+        <div class="dish-modal-head">
+          <h2 id="dishModalTitle"></h2>
+          <span class="dish-modal-price" id="dishModalPrice"></span>
+        </div>
+
+        <div class="dish-tags" id="dishModalTags"></div>
+
+        <p class="dish-modal-desc" id="dishModalDesc"></p>
+
+        <div class="dish-modal-detail-box">
+          <strong>Ingredients</strong>
+          <p id="dishModalIngredients"></p>
+        </div>
+
+        <div class="dish-modal-detail-box dish-modal-allergens">
+          <strong>Allergen &amp; Dietary Note</strong>
+          <p id="dishModalAllergens"></p>
+        </div>
+
+        <div class="dish-modal-actions">
+          <a href="#reservations" data-page-link="reservations" class="btn btn-dark" id="dishModalReserve">Reserve a Table <span aria-hidden="true">↗</span></a>
+          <div class="dish-modal-nav">
+            <button type="button" class="modal-nav-btn" id="dishModalPrev" aria-label="Previous dish">← Prev</button>
+            <button type="button" class="modal-nav-btn" id="dishModalNext" aria-label="Next dish">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=23"></script>
 </body>
 </html>
