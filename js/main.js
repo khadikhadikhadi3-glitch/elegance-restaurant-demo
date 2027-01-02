@@ -153,7 +153,7 @@ function stopCardVideo(card) {
 }
 
 function startCardVideo(card) {
-  if (!allowMotionVideos || card.classList.contains("is-hidden")) return;
+  if (!allowMotionVideos || card.classList.contains("is-hidden") || isDishModalOpen()) return;
   const pageMenu = document.getElementById("page-menu");
   if (!pageMenu || !pageMenu.classList.contains("active")) return;
 
@@ -258,7 +258,7 @@ function buildMenuOnce() {
       .join("");
 
     return `
-      <article class="dish-card" data-category="${item.category}" data-video="${video}">
+      <article class="dish-card" data-dish-id="${item.id}" data-category="${item.category}" data-video="${video}" tabindex="0" role="button" aria-label="View details for ${item.title}">
         <div class="dish-photo">
           <img class="dish-poster" src="${poster}" alt="${item.title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'">
           <span class="dish-badge">${item.label}</span>
@@ -271,13 +271,16 @@ function buildMenuOnce() {
           </div>
           ${tagsHtml ? `<div class="dish-tags">${tagsHtml}</div>` : ""}
           <p class="dish-desc">${item.desc}</p>
-          <p class="dish-ingredients"><strong>Ingredients:</strong> ${item.ingredients}</p>
+          <div class="dish-card-footer">
+            <p class="dish-ingredients"><strong>Ingredients:</strong> ${item.ingredients}</p>
+            <span class="dish-quickview-cue" aria-hidden="true">Quick view <span>→</span></span>
+          </div>
         </div>
       </article>
     `;
   }).join("");
 
-  // Prioritize desktop hover motion immediately
+  // Prioritize desktop hover motion and open Quick-View modal on click/Enter/Space
   menuGrid.querySelectorAll(".dish-card").forEach((card) => {
     card.addEventListener("pointerenter", (e) => {
       if (e.pointerType === "mouse") startCardVideo(card);
@@ -287,10 +290,184 @@ function buildMenuOnce() {
         stopCardVideo(card);
       }
     });
+    card.addEventListener("click", () => {
+      openDishModal(Number(card.dataset.dishId), card);
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDishModal(Number(card.dataset.dishId), card);
+      }
+    });
   });
 
   setupMenuObserver();
 }
+
+// 04b. DISH QUICK-VIEW MODAL & ALLERGEN NOTES
+const dishModal = document.getElementById("dishModal");
+const dishModalBackdrop = document.getElementById("dishModalBackdrop");
+const dishModalClose = document.getElementById("dishModalClose");
+const dishModalPoster = document.getElementById("dishModalPoster");
+const dishModalVideo = document.getElementById("dishModalVideo");
+const dishModalCategory = document.getElementById("dishModalCategory");
+const dishModalIndex = document.getElementById("dishModalIndex");
+const dishModalTitle = document.getElementById("dishModalTitle");
+const dishModalPrice = document.getElementById("dishModalPrice");
+const dishModalTags = document.getElementById("dishModalTags");
+const dishModalDesc = document.getElementById("dishModalDesc");
+const dishModalIngredients = document.getElementById("dishModalIngredients");
+const dishModalAllergens = document.getElementById("dishModalAllergens");
+const dishModalPrev = document.getElementById("dishModalPrev");
+const dishModalNext = document.getElementById("dishModalNext");
+const dishModalReserve = document.getElementById("dishModalReserve");
+
+let currentModalList = [];
+let currentModalPos = 0;
+let lastModalTrigger = null;
+
+function isDishModalOpen() {
+  return Boolean(dishModal && !dishModal.hidden);
+}
+
+function deriveAllergenNote(item) {
+  const text = `${item.title} ${item.ingredients}`.toLowerCase();
+  const tags = (item.tags || []).map((t) => t.toLowerCase());
+  const allergens = [];
+
+  if (tags.includes("shellfish") || /\b(shrimp|prawns|lobster|crab|scallops|calamari|octopus)\b/.test(text)) {
+    allergens.push("Shellfish");
+  }
+  if (/\b(salmon|fish|sardines)\b/.test(text)) {
+    allergens.push("Fish");
+  }
+  if (tags.includes("nuts") || /\b(hazelnuts|pine nuts|pecans|walnuts|almonds)\b/.test(text)) {
+    allergens.push("Tree Nuts");
+  }
+  if (/\b(cheese|feta|mozzarella|parmesan|mascarpone|stracciatella|cream|butter|milk|yogurt|ice cream)\b/.test(text)) {
+    allergens.push("Dairy");
+  }
+  if (!tags.includes("gf") && /\b(baguette|bread|pastry|blinis|tortilla|breadcrumbs|pasta|fusilli|penne|spaghetti|noodles|ramen|tortellini|dumplings|waffle|biscuits|brownie|wafer|crostini|bruschetta)\b/.test(text)) {
+    allergens.push("Gluten / Wheat");
+  }
+  if (/\b(egg|eggs)\b/.test(text)) {
+    allergens.push("Egg");
+  }
+  if (/\b(sesame)\b/.test(text)) {
+    allergens.push("Sesame");
+  }
+
+  if (!allergens.length) {
+    return "No major common allergens listed in sample ingredients. Please confirm severe allergies with your server.";
+  }
+  return `Contains: ${allergens.join(", ")}. Please confirm severe allergies with your server (demo data).`;
+}
+
+function renderDishModalContent(item) {
+  if (!dishModal || !item) return;
+
+  const poster = `images/posters/${item.id}.webp`;
+  if (dishModalPoster) {
+    dishModalPoster.src = poster;
+    dishModalPoster.alt = item.title;
+    dishModalPoster.onerror = () => {
+      dishModalPoster.onerror = null;
+      dishModalPoster.src = FALLBACK_POSTER;
+    };
+  }
+  if (dishModalVideo) {
+    dishModalVideo.classList.remove("is-playing");
+    dishModalVideo.pause();
+    if (allowMotionVideos) {
+      dishModalVideo.src = `videos/${item.id}.mp4`;
+      dishModalVideo.onplaying = () => {
+        if (isDishModalOpen()) dishModalVideo.classList.add("is-playing");
+      };
+      dishModalVideo.play().catch(() => {});
+    } else {
+      dishModalVideo.removeAttribute("src");
+    }
+  }
+
+  if (dishModalCategory) dishModalCategory.textContent = item.label;
+  if (dishModalIndex) dishModalIndex.textContent = `${currentModalPos + 1} / ${currentModalList.length}`;
+  if (dishModalTitle) dishModalTitle.textContent = item.title;
+  if (dishModalPrice) dishModalPrice.textContent = `$${item.price}`;
+  if (dishModalTags) {
+    dishModalTags.innerHTML = (item.tags || [])
+      .map((tag) => `<span class="${getTagClass(tag)}">${tag}</span>`)
+      .join("");
+  }
+  if (dishModalDesc) dishModalDesc.textContent = item.desc;
+  if (dishModalIngredients) dishModalIngredients.textContent = item.ingredients;
+  if (dishModalAllergens) dishModalAllergens.textContent = deriveAllergenNote(item);
+
+  const showNav = currentModalList.length > 1;
+  if (dishModalPrev) dishModalPrev.disabled = !showNav;
+  if (dishModalNext) dishModalNext.disabled = !showNav;
+}
+
+function openDishModal(dishId, triggerEl = null) {
+  if (!dishModal) return;
+  const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
+  currentModalList = activeFilter === "all"
+    ? menuData
+    : menuData.filter((d) => d.category === activeFilter);
+
+  currentModalPos = currentModalList.findIndex((d) => d.id === dishId);
+  if (currentModalPos === -1) {
+    currentModalList = menuData;
+    currentModalPos = menuData.findIndex((d) => d.id === dishId);
+  }
+  if (currentModalPos === -1) return;
+
+  lastModalTrigger = triggerEl || document.activeElement;
+  stopAllMenuVideos();
+  dishModal.hidden = false;
+  document.body.classList.add("modal-open");
+  renderDishModalContent(currentModalList[currentModalPos]);
+
+  if (dishModalClose) dishModalClose.focus();
+}
+
+function closeDishModal() {
+  if (!dishModal || dishModal.hidden) return;
+  dishModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (dishModalVideo) {
+    dishModalVideo.classList.remove("is-playing");
+    dishModalVideo.pause();
+    dishModalVideo.removeAttribute("src");
+    dishModalVideo.load();
+  }
+  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+    lastModalTrigger.focus();
+  }
+  lastModalTrigger = null;
+}
+
+function stepDishModal(delta) {
+  if (!isDishModalOpen() || currentModalList.length < 2) return;
+  currentModalPos = (currentModalPos + delta + currentModalList.length) % currentModalList.length;
+  renderDishModalContent(currentModalList[currentModalPos]);
+}
+
+if (dishModalBackdrop) dishModalBackdrop.addEventListener("click", closeDishModal);
+if (dishModalClose) dishModalClose.addEventListener("click", closeDishModal);
+if (dishModalPrev) dishModalPrev.addEventListener("click", () => stepDishModal(-1));
+if (dishModalNext) dishModalNext.addEventListener("click", () => stepDishModal(1));
+if (dishModalReserve) dishModalReserve.addEventListener("click", closeDishModal);
+
+window.addEventListener("keydown", (e) => {
+  if (!isDishModalOpen()) return;
+  if (e.key === "Escape") {
+    closeDishModal();
+  } else if (e.key === "ArrowLeft") {
+    stepDishModal(-1);
+  } else if (e.key === "ArrowRight") {
+    stepDishModal(1);
+  }
+});
 
 function applyMenuFilter(filter = "all", shouldScroll = false) {
   buildMenuOnce();
@@ -402,6 +579,7 @@ function showPage(pageName) {
     stopAllMenuVideos();
   }
 
+  closeDishModal();
   closeMenu();
   window.scrollTo({ top: 0, behavior: "instant" });
   requestAnimationFrame(() => observeReveals());
